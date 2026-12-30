@@ -31,9 +31,14 @@ button:disabled{opacity:.55;cursor:progress}
 #top,#footer{justify-content:space-between;gap:12px}
 #mark{gap:15px;text-transform:uppercase;letter-spacing:.21em;font-size:12px;font-weight:650}
 #mark svg{flex:none;color:var(--amber)}
-#lookTools{display:flex;align-items:center;gap:8px}
-#lookTools button{display:inline-flex;align-items:center;font-size:13px;font-weight:570;gap:9px;text-shadow:0 1px 5px #000b;padding:7px 12px;border-radius:4px;background:#0d191d8c;border:1px solid #fff3}
-#lookTools button:hover{background:#13262b;color:var(--amber)}
+#top{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:clamp(12px,1.8vh,22px)}
+#lookTools{display:flex;align-items:center;flex-wrap:wrap;gap:9px;max-width:100%;min-width:0}
+#lookTools button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;font-size:14px;font-weight:660;gap:10px;padding:7px 14px 7px 9px;border-radius:4px;background:#0b1c25e8;border:1px solid #cce8f14d}
+#lookTools kbd{font-weight:770;color:#def5f4;border-color:#bdd8dc7d;border-radius:3px}
+#openGear kbd{background:var(--signal);border-color:var(--signal);color:#14232a}
+#lookTools button:is(:hover,:focus-visible){background:#173340;color:var(--amber);border-color:var(--amber)}
+#lookTools button:focus-visible{outline-offset:2px}
+#lookTools button:active{background:#234553}
 body[data-grade="1"] #game:not(:has(canvas)){filter:sepia(.14) saturate(1.13) brightness(1.044)}
 body[data-grade="2"] #game:not(:has(canvas)){filter:saturate(.89) hue-rotate(7deg) contrast(1.053)}
 body[data-grade="off"] #game:not(:has(canvas)){filter:saturate(.85) contrast(.96)}
@@ -145,7 +150,12 @@ kbd{display:inline-block;min-width:26px;line-height:24px;padding:0 6px;border-ra
 @media(max-width:390px){#stage span{font-size:9px}}
 @media(max-height:530px){#menu{grid-template-rows:auto auto auto}#footer{margin-top:6px}#actions,#trials{margin-top:7px}#hint{min-height:0;width:min(670px,100%)}}
 @media(prefers-reduced-motion:reduce){#launch:disabled:after{animation:none}}
-@media(max-width:750px){#mark span{display:none}#lookTools{gap:5px}}
+@media(max-height:700px),(max-width:750px){
+ #top{flex-direction:row;align-items:center;gap:12px}
+ #mark span{display:none}
+ #lookTools{gap:6px}
+ #lookTools button{font-size:13px;padding:5px 10px;gap:7px;min-height:38px}
+}
 @media(max-width:460px){#lookTools button{padding:6px 7px;font-size:11px}}
 /* Equipment fitting. The same renderer and skinned model move into the bay
    while the run is stopped. No second WebGL context is allocated. */
@@ -198,7 +208,7 @@ kbd{display:inline-block;min-width:26px;line-height:24px;padding:0 6px;border-ra
 @media(min-width:761px) and (max-height:760px){#gearTitle{padding-block:9px}#parts section{padding-block:12px}#parts button{min-height:40px;padding-block:8px}#parts h3{margin-bottom:8px}#rideFeel{margin-top:7px}#gearActions{padding-block:11px}}
 @media(max-width:950px){#bay{grid-template-columns:.94fr 1fr}#parts [data-part=outfit] button{flex-direction:column;gap:5px}#parts button{font-size:13px}}
 @media(max-width:760px){#gear{height:96dvh;border-radius:10px}#gearTitle{padding:8px 14px}#bay{grid-template-columns:1fr;grid-template-rows:minmax(168px,39%) 1fr}#gearView{top:6px}#gearView button{font-size:12px;padding:5px 14px}#turnControls{bottom:7px}#turnControls button{font-size:12px;padding:4px 8px}#parts section{padding-block:10px}#parts h3{margin-bottom:7px}#parts button{font-size:13px;min-height:39px;padding:7px 3px}#gearActions{padding-block:8px}#gearSave{min-height:38px}#configure{min-height:0}#rideFeel{min-height:0;font-size:13px}#parts [data-part=outfit] button{flex-direction:row}#parts i{width:13px;height:13px}}
-@media(max-width:590px){#mark{display:none}#lookTools{justify-content:space-between;width:100%}#lookTools button{gap:5px;padding-inline:7px}#gearTitle{letter-spacing:.12em}}
+@media(max-width:590px){#mark{display:none}#lookTools{justify-content:flex-start;width:100%}#lookTools button{gap:5px;padding-inline:7px}#gearTitle{letter-spacing:.12em}}
 @media(max-width:400px){#lookTools button{font-size:11px;padding-inline:6px}#openGear kbd{display:none}#parts [role=group]{gap:5px}#parts [data-part=outfit] button{font-size:12px}#parts button{gap:5px}}
 @media(max-width:354px){#menu{padding-inline:15px;grid-template-columns:100%}#menu main{width:100%;min-width:0}#filmSelect kbd,#quality kbd,#parts [data-part=outfit] i{display:none}}
 @media(max-height:500px) and (min-width:600px){
@@ -274,6 +284,11 @@ h1{font-size:clamp(54px,min(9.58vw,14vh),148px);letter-spacing:-.006em;line-heig
 #parts [data-part=bushing]{grid-template-columns:repeat(6,minmax(0,1fr))}
 #parts [data-part=bushing] i{background:linear-gradient(90deg,#05132357,#fff2 27%,#fff0 54%,#081e2f46 85%,#081e2f66),var(--rubber);
  width:26px;height:18px;border-radius:5px/4px;border-block:2px solid #24313a;outline:1px solid #bac8cb9c;box-shadow:0 -1px 0 #02030577 inset,0 2px 5px #0c171d94}
+#soleBlock{padding-top:7px}
+#parts .soleLine{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#parts .soleLine h3{margin:0;gap:12px}
+#parts #treadView{min-height:26px;padding:4px 11px;font-size:12px;gap:7px}
+#parts #treadView:before{content:"";height:12px;width:10px;background:repeating-linear-gradient(45deg,currentColor 0 1.5px,transparent 1.5px 4px) left/52% 100% no-repeat,repeating-linear-gradient(-45deg,currentColor 0 1.5px,transparent 1.5px 4px) right/52% 100% no-repeat}
 #parts .dyes{margin-top:7px;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
 #parts .dyes button{background:none;min-height:30px;min-width:0;padding:3px;border:1px solid transparent;box-shadow:none}
 #parts .dyes i{width:min(24px,100%);height:auto;aspect-ratio:1;border-radius:50%;background:var(--dye);box-shadow:0 0 0 1px #fff3 inset,0 2px 5px #071215a8}
@@ -333,13 +348,32 @@ h1{font-size:clamp(54px,min(9.58vw,14vh),148px);letter-spacing:-.006em;line-heig
  #gearTitle{padding-block:5px}#magnify{bottom:auto;top:50px;padding:5px 8px}#gearActions{padding-block:6px}
 }
 @media(max-width:360px){#parts{padding-inline:10px}#parts [data-part=head] button{font-size:10px}#lookTools button{font-size:10px}}
+#trials #packStart,#trials #packExit{padding:7px 11px;background:#0b242ad6;border:1px solid #91e8d878;font-weight:720;color:#e5fff7}
+#trials #packStart:hover,#trials #packExit:hover{color:#0d2127;background:#8df3dc}
+#packStart strong{font:800 10px/1 Onest,sans-serif;letter-spacing:.108em;text-transform:uppercase;background:#9af7df;color:#09292c;padding:4px 5px;border-radius:2px}
+#packView,#packTags,#sight{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+body.focused #game,body.focused canvas{cursor:none}
+#sight svg{position:absolute;top:50%;left:50%;width:clamp(54px,7.8vh,82px);aspect-ratio:1;transform:translate(-50%,-50%);overflow:visible;filter:drop-shadow(0 1px 1.5px #061626cc)}
+#sight{color:#fffdf4}
+#sight[data-wait]{color:#eaf1f1b3}
+#sight[data-hit]{color:#ff6449}
+#sight path{stroke-linecap:round;stroke-linejoin:round}
+#sight .rim{fill:none;stroke:#0c1b2b9e;stroke-width:4}
+#sight .arm{fill:none;stroke:currentColor;stroke-width:2.25}
+#sight #charge{stroke-dasharray:100;stroke-width:2.4;stroke:#ffb857;fill:none;stroke-linecap:round}
+#sight output{position:absolute;top:calc(50% + 33px);left:50%;transform:translateX(-50%);font:730 11px/1.3 Onest,sans-serif;color:inherit;text-shadow:0 1px 3px #000,0 0 7px #000b}
+#sight #cross{stroke:#ffeacb;stroke-width:2.4}
+#cross{display:none}
+#sight[data-hit] #cross{display:block}
+@media(max-width:735px){#trials{gap:7px 12px;font-size:13px}}
+@media(max-height:550px){#trials #packStart,#trials #packExit{padding:4px 9px}}
 </style></head>
 <body><div id="game"></div>
 <div id="menu">
 <header id="top"><div id="mark">
 <svg width="51" height="32" viewBox="0 0 51 32" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 23 14 10 19 15 26 3 37 19 42 13 49 23M10 26 29 20 24 28 36 26"/><circle cx="36" cy="7" r="3" fill="currentColor" stroke="none"/></svg>
 <span>Серпантин · Даунхилл на лонгборде</span></div>
-<div id="lookTools">
+<div id="lookTools" role="group" aria-label="Экипировка, освещение и качество графики">
 <button id="openGear" aria-haspopup="dialog" aria-controls="gear" title="Экипировка · E"><kbd>E</kbd><span>Экипировка</span></button>
 <button id="filmSelect" title="Сменить освещение и цвет · G. Сравнить с нейтральным светом · L"><kbd>G</kbd><span>Север</span></button>
 <button id="quality" title="Поменять качество графики"><kbd>Q</kbd><span>Авто · 60 FPS</span></button></div></header>
@@ -353,7 +387,7 @@ h1{font-size:clamp(54px,min(9.58vw,14vh),148px);letter-spacing:-.006em;line-heig
 <div id="touch">Для заезда нужна клавиатура и компьютер с WebGL 2.</div>
 <div id="actions"><button id="launch" aria-live="polite">Выйти на старт</button>
 <button id="watch" title="Посмотреть заезд · V"><svg width="29" height="29" viewBox="0 0 30 30" fill="none" aria-hidden="true"><circle cx="15" cy="15" r="13.8" stroke="currentColor" stroke-width="1.3"/><path d="M12 9.5V20.5L21 15Z" fill="currentColor"/></svg><span>Посмотреть заезд</span></button></div>
-<div id="trials" hidden><button id="sprint"><kbd>Y</kbd><span>Связка на 115 км/ч</span></button><button id="practice"><kbd>T</kbd><span>Поворот на 80 км/ч</span></button><button id="leaveTrial" hidden><kbd>R</kbd>К началу трассы</button></div>
+<div id="trials" hidden><button id="packStart" title="Заезд с тремя ботами · ПКМ прицел, ЛКМ бросок"><kbd>N</kbd><span>Заезд с ботами</span><strong>Тест</strong></button><button id="packExit" hidden><kbd>N</kbd>К свободной езде</button><button id="sprint"><kbd>Y</kbd><span>Связка на 115 км/ч</span></button><button id="practice"><kbd>T</kbd><span>Поворот на 80 км/ч</span></button><button id="leaveTrial" hidden><kbd>R</kbd>К началу трассы</button></div>
 </main>
 <footer id="footer"><div><button id="how"><kbd>I</kbd> Управление</button><span id="introKeys">↑ или W старт и разгон　 ← → поворот　 ↓ тормоз　 Зажмите пробел для слайда</span></div>
 <div><a href="./credits.txt" target="_blank" rel="noopener">Материалы и звук</a><span>Версия <b id="release">0.5.3</b></span></div></footer>
@@ -380,7 +414,12 @@ h1{font-size:clamp(54px,min(9.58vw,14vh),148px);letter-spacing:-.006em;line-heig
      <section><h3 id="topTitle">Верх <output id="topLabel"></output></h3><div role="group" aria-labelledby="topTitle" data-part="top"></div><div class="dyes" role="group" aria-label="Цвет · верх" data-part="topColor"></div></section>
      <section><h3 id="artTitle">Принт</h3><div role="group" aria-labelledby="artTitle" data-part="art"></div></section>
      <section><h3 id="legsTitle">Низ <output id="legsLabel"></output></h3><div role="group" aria-labelledby="legsTitle" data-part="legs"></div><div class="dyes" role="group" aria-label="Цвет · низ" data-part="legsColor"></div></section>
-     <section><h3 id="shoesTitle">Обувь <output id="shoesLabel"></output></h3><div role="group" aria-labelledby="shoesTitle" data-part="shoes"></div><div class="dyes" role="group" aria-label="Цвет · обувь" data-part="shoeColor"></div></section>
+     <section><h3 id="shoesTitle">Обувь <output id="shoesLabel"></output></h3><div role="group" aria-labelledby="shoesTitle" data-part="shoes"></div><div class="dyes" role="group" aria-label="Цвет · обувь" data-part="shoeColor"></div>
+       <div id="soleBlock">
+         <div class="soleLine"><h3 id="soleTitle">Подошва <output id="soleLabel"></output></h3><button id="treadView" aria-pressed="false" title="Показать низ кеда">Протектор</button></div>
+         <div class="dyes" role="group" aria-labelledby="soleTitle" data-part="soleColor"></div>
+       </div>
+     </section>
     </div>
     <div id="boardParts" hidden>
      <section><h3 id="shapeTitle">Тип доски <output id="gearSize"></output></h3><div role="group" aria-labelledby="shapeTitle" data-part="kind"></div><p id="rideFeel"></p></section>
@@ -412,6 +451,8 @@ h1{font-size:clamp(54px,min(9.58vw,14vh),148px);letter-spacing:-.006em;line-heig
 <span><kbd>B</kbd><kbd>Q</kbd></span><div>Режим езды или графика</div>
 <span><kbd>V</kbd></span><div>Посмотреть заезд с подсветкой клавиш. Нажмите ← или →, чтобы взять управление.</div>
 <span><kbd>J</kbd></span><div>Размытие в движении</div>
+<span class="alpine"><kbd>N</kbd></span><div class="alpine">Тестовый заезд с тремя ботами. Чтобы вернуться к свободной езде, на паузе нажмите N.</div>
+<span class="alpine"><kbd>ПКМ</kbd><kbd>ЛКМ</kbd></span><div class="alpine">Держите правую кнопку для прицела и вращайте камеру мышью. Щелчок левой бросает камень. При попадании соперник падает на две секунды.</div>
 <span class="alpine"><kbd>Y</kbd></span><div class="alpine">Три дуги на 115 км/ч. Зажмите D, затем W. Удерживайте W и меняйте направление по подсказкам.</div>
 <span class="alpine"><kbd>T</kbd><kbd>Shift T</kbd></span><div class="alpine">Тренировка правой или левой дуги. Перед W зажмите направление, по желанию добавьте F или пробел. R вернёт на старт трассы.</div>
 <span><kbd>↑</kbd><kbd>W</kbd></span><div>После падения вернуться до места ошибки</div>
@@ -427,5 +468,22 @@ h1{font-size:clamp(54px,min(9.58vw,14vh),148px);letter-spacing:-.006em;line-heig
 <div id="course"><div id="line"></div></div><span id="meters">0 м</span></div>
 <div id="compass"><div id="bend" hidden><span></span><svg viewBox="0 0 40 44" fill="none" aria-hidden="true"><path d="M7 39V27Q7 13 21 13H33M24 4L33 13L24 22" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span id="target" hidden></span><span id="view"></span></div>
 </div>
-<script defer src="./game.js?v=0.5.3-ffe55f41"></script>
+<div id="packView" hidden>
+ <div id="packTags"></div>
+ <div id="packHint"></div>
+ <div id="sight" hidden>
+   <svg viewBox="-32 -32 64 64" aria-hidden="true">
+     <g id="retick">
+       <path class="rim" d="M-11 -12 Q-20 -2 -13 9 L-10 11 M11 -12 Q20 -2 13 9 L10 11"/>
+       <path class="arm" d="M-11 -12 Q-20 -2 -13 9 L-10 11 M11 -12 Q20 -2 13 9 L10 11"/>
+       <path id="charge" pathLength="100" d="M-9 16 Q0 21 9 16"/>
+     </g>
+     <path stroke="#102435d9" stroke-width="1.25" fill="currentColor" d="M0 -3 2.8 0 0 3 -2.8 0Z"/>
+     <path id="cross" fill="none" d="M-14 -14l-5 -3M14 -14l5 -3M-14 14l-5 3M14 14l5 3"/>
+   </svg>
+   <output></output>
+ </div>
+ <div id="packHit" role="status" hidden></div>
+</div>
+<script defer src="./game.js?v=0.5.3-db73dee4"></script>
 </body></html>
