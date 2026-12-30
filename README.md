@@ -1,5 +1,7 @@
 # Серпантин · Доломиты
 
+**[Играть в браузере](https://artemlens.github.io/serpentine-play/)** · [Мадейра](https://artemlens.github.io/serpentine-play/?place=madeira) · [Побережье](https://artemlens.github.io/serpentine-play/?place=costa)
+
 **Спуск на лонгборде в браузере**. Игра для компьютера с клавиатурой и WebGL 2. В Доломитах вас ждут 4,2 км, 31 поворот и перепад 483 м. Самый тесный вираж имеет радиус 38 м.
 
 ![Доломиты в игре](./assets/dolomites.jpg)
