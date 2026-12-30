@@ -1,8 +1,8 @@
-Серпантин 0.5.1
+Серпантин · Доломиты 0.5.2
 Спуск на лонгборде для компьютеров с WebGL 2
 
-Райдер, риг, экипировка, дека, маршруты, динамика и освещение созданы для проекта.
-В меню показаны кадры из игры. Трассы вымышленные. Рельеф и ближняя
+Райдер, риг, экипировка, дека, маршрут, динамика и освещение созданы для проекта.
+В меню показаны кадры из игры. Трасса вымышленная. Рельеф и ближняя
 растительность собраны из трёхмерной геометрии. Для дальних планов,
 фактур известняка, деревьев и луговых растений использованы материалы ImageGen.
 
@@ -19,16 +19,12 @@ https://polyhaven.com/a/aerial_asphalt_01
 https://polyhaven.com/a/asphalt_02
 https://polyhaven.com/a/clean_asphalt
 https://polyhaven.com/a/rock_face_03
-https://polyhaven.com/a/rock_face_02
-https://polyhaven.com/a/rock_07
-https://polyhaven.com/a/industrial_sunset_puresky
 https://polyhaven.com/a/sunflowers_puresky
-https://polyhaven.com/a/rock_ground_02
 https://polyhaven.com/a/dry_ground_rocks
 https://polyhaven.com/license
 
 Звук
-Ветер на перевале и шум каскадов созданы для игры с помощью Sound.
+Ветер на перевале создан для игры с помощью Sound.
 Использованы обработанные фрагменты полевых записей Freesound, CC0 1.0.
 Громкость, тембр и скорость воспроизведения зависят от движения райдера.
 

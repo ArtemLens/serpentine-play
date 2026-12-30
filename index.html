@@ -29,21 +29,25 @@ button:disabled{opacity:.55;cursor:progress}
 #top,#footer{justify-content:space-between;gap:12px}
 #mark{gap:15px;text-transform:uppercase;letter-spacing:.21em;font-size:12px;font-weight:650}
 #mark svg{flex:none;color:var(--amber)}
-#quality{font-size:13px;font-weight:570;gap:9px;text-shadow:0 1px 5px #000b;padding:7px 12px;border-radius:4px;background:#0d191d8c;border:1px solid #fff3}
-#quality:hover{background:#13262b}
+#lookTools{display:flex;align-items:center;gap:8px}
+#lookTools button{display:inline-flex;align-items:center;font-size:13px;font-weight:570;gap:9px;text-shadow:0 1px 5px #000b;padding:7px 12px;border-radius:4px;background:#0d191d8c;border:1px solid #fff3}
+#lookTools button:hover{background:#13262b;color:var(--amber)}
+body[data-grade="1"] #game:not(:has(canvas)){filter:sepia(.14) saturate(1.13) brightness(1.044)}
+body[data-grade="2"] #game:not(:has(canvas)){filter:saturate(.89) hue-rotate(7deg) contrast(1.053)}
+body[data-grade="off"] #game:not(:has(canvas)){filter:saturate(.85) contrast(.96)}
 main{width:min(87vw,680px);padding:24px 0}
 h1{font-family:"Arial",sans-serif;font-size:clamp(52px,min(7.4vw,12vh),127px);font-weight:1000;font-style:italic;letter-spacing:-.068em;text-transform:uppercase;line-height:1;margin:0 0 11px -.046em;text-wrap:balance}
 #label{font-size:clamp(16px,1.34vw,22px);font-weight:460;color:#ecebe5;margin:0 0 clamp(19px,3.8vh,44px)}
-#routes{display:flex;gap:8px;margin:0 0 clamp(17px,2.9vh,32px);width:max-content}
-#routes button{display:flex;align-items:center;gap:10px;padding:4px 14px 4px 4px;background:#0b141a88;box-shadow:inset 0 0 0 1px #ffffff42;line-height:1;font-size:15px;font-weight:625;border-radius:6px;min-height:40px}
-#routes button::before{content:"";width:47px;height:36px;border-radius:3px;background:var(--scene) 32% 24%/175% auto no-repeat}
-#routes button[data-place=costa]::before{background-position:92% 30%}
-#routes button[data-place=madeira]::before{background-position:75% 28%}
-#routes button[aria-pressed=true]{color:var(--amber);background:#101a1eef;box-shadow:inset 0 0 0 1.5px currentColor;cursor:default}
-#routes button:hover:not([aria-pressed=true]){background:#121f27;box-shadow:inset 0 0 0 1px #fffcf2aa}
-#reroute{font-size:14px;color:var(--amber);padding:4px 0;margin:0 0 15px}
-#reroute:hover{color:#fff}
-#reroute[aria-expanded=true]{color:#eee}
+
+
+
+
+
+
+
+
+
+
 #modebar{display:flex;gap:clamp(14px,2.1vw,27px);border-bottom:1px solid #e6eee54b;width:fit-content}
 #modebar button{font-weight:600;line-height:1.55;padding:0 0 8px;position:relative;color:#d4d7d2}
 #modebar button[aria-pressed=true],#modebar button:hover,#how:hover,#watch:hover,#footer a:hover{color:var(--amber)}
@@ -127,32 +131,96 @@ kbd{display:inline-block;min-width:26px;line-height:24px;padding:0 6px;border-ra
 @media(max-width:930px){#introKeys{display:none}#menu{background:linear-gradient(90deg,#081217ed,#0710158c 46%,#07101522 82%),linear-gradient(0deg,#070e148c,transparent 22%)}}
 @media(max-height:700px){#menu{padding-block:15px}main{padding:10px 0}#label{margin-bottom:20px}#actions{margin-top:19px}#launch{padding:13px 20px}#hint{margin-top:8px}}
 @media(max-height:520px){#top svg{height:24px}#menu{padding-block:10px}h1{font-size:44px;margin-bottom:4px}#label{font-size:15px;margin-bottom:14px}#actions{margin-top:12px}#hint{font-size:14px}#footer{font-size:12px}#launch{padding:10px 19px}#modebar button{font-size:14px;padding-bottom:5px}#guide{font-size:12px}#game{background-position:66% 52%}}
-@media(max-width:640px),(pointer:coarse){#touch{display:block;color:#ffdfaa;font-size:13px;margin-top:14px}#mark{font-size:10px;gap:8px;letter-spacing:.10em}#mark svg{width:30px}#quality{padding:5px 8px;font-size:12px;gap:4px}#quality kbd,#footer>div:last-child span,#introKeys{display:none}#game{background-position:65% 52%}#menu{background:linear-gradient(90deg,#0e181ce0,#0e181c70)}h1{font-size:clamp(32px,12vw,63px)}#modebar{gap:20px}#modebar button{font-size:15px}#actions{gap:12px 19px}#demo,#rank,#timer{font-size:12px}#timer{gap:5px}#footer>div{gap:6px}#help{padding:18px}}
+@media(max-width:640px),(pointer:coarse){#touch{display:block;color:#ffdfaa;font-size:13px;margin-top:14px}#mark{font-size:10px;gap:8px;letter-spacing:.10em}#mark svg{width:30px}#lookTools button{padding:5px 8px;font-size:12px;gap:4px}#lookTools kbd,#footer>div:last-child span,#introKeys{display:none}#game{background-position:65% 52%}#menu{background:linear-gradient(90deg,#0e181ce0,#0e181c70)}h1{font-size:clamp(32px,12vw,63px)}#modebar{gap:20px}#modebar button{font-size:15px}#actions{gap:12px 19px}#demo,#rank,#timer{font-size:12px}#timer{gap:5px}#footer>div{gap:6px}#help{padding:18px}}
 @media(max-width:480px){#modebar{gap:14px}#modebar button{font-size:14px}#footer>div:last-child span,#gap,#view{display:none}#dash{bottom:4vh}#help .keys{font-size:13px}#notice,#split{top:12%;font-size:12px}#stage span{font-size:10px}#stage span small{font-size:9px}#guide{font-size:12px}#target{font-size:12px}#load{width:134px}#timer{max-width:92vw}}
 @media(max-width:350px){#modebar{gap:11px}#modebar button{font-size:12px}#mark span{font-size:9px}#footer a{font-size:11px}}
 @media(max-height:600px),(max-width:620px){
- #routes{gap:5px;margin-bottom:15px}
- #routes button::before{display:none}
- #routes button{padding:9px 11px;font-size:14px;min-height:0}
- #reroute{margin-bottom:6px}#stage{margin-top:9px}
+ 
+ 
+ 
+ #stage{margin-top:9px}
 }
-@media(max-width:390px){#routes button{font-size:13px;padding:9px 8px}#stage span{font-size:9px}}
-@media(max-height:530px){#menu{grid-template-rows:auto auto auto}#footer{margin-top:6px}#actions,#trials{margin-top:7px}#hint{min-height:0;width:min(670px,100%)}#routes{margin-bottom:9px}}
+@media(max-width:390px){#stage span{font-size:9px}}
+@media(max-height:530px){#menu{grid-template-rows:auto auto auto}#footer{margin-top:6px}#actions,#trials{margin-top:7px}#hint{min-height:0;width:min(670px,100%)}}
 @media(prefers-reduced-motion:reduce){#launch:disabled:after{animation:none}}
+@media(max-width:750px){#mark span{display:none}#lookTools{gap:5px}}
+@media(max-width:460px){#lookTools button{padding:6px 7px;font-size:11px}}
+/* Equipment fitting. The same renderer and skinned model move into the bay
+   while the run is stopped. No second WebGL context is allocated. */
+#gear{--brass:#ffc273;--line:#c3d6d328;color:var(--ink);background:#101a1f;border:1px solid #c5dcd838;border-radius:16px;padding:0;width:min(1140px,94vw);max-width:96vw;height:min(724px,94dvh);max-height:96dvh;overflow:hidden;box-shadow:0 25px 100px #020708a6}
+#gear::backdrop{background:#071115c9;backdrop-filter:blur(7px)}
+#gear[open]{display:flex;flex-direction:column}
+#gearTitle{display:flex;align-items:center;gap:14px;padding:14px 24px;border-bottom:1px solid var(--line);font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:650;flex:none}
+#gearTitle svg{color:var(--brass);flex:none}
+#gearTitle h2{margin:0;font:inherit}
+#gearClose{margin-left:auto;display:flex;align-items:center;gap:9px;color:#cad3d6;font-weight:500;letter-spacing:.03em;padding:3px}
+#gearClose svg{color:currentColor}#gearClose:hover{color:white}
+#bay{display:grid;grid-template-columns:1.13fr 1fr;flex:1;min-height:0}
+#studio{background:#203137;position:relative;min-width:0;isolation:isolate;overflow:hidden}
+#turntable{position:absolute;inset:0;outline-offset:-4px;cursor:grab;touch-action:none}
+#turntable:focus-visible{outline:2px solid var(--amber)}
+#turntable:active{cursor:grabbing}
+#gearLoad{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:14px;background:#1a2a30;z-index:3;font-size:15px;pointer-events:none}
+#gearLoad:after{content:"";width:min(220px,70%);height:3px;background:linear-gradient(to right,var(--brass) var(--progress,0%),#81969344 var(--progress,0%))}
+#gearView,#turnControls{display:flex;align-items:center;gap:0;position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;z-index:2}
+#gearView{top:18px;border:1px solid #f9f8ee35;background:#081219b3;padding:3px;border-radius:24px}
+#gearView button{font-weight:620;font-size:13px;border-radius:20px;padding:7px 21px;color:#d4e0df}
+#gearView [aria-pressed=true]{background:#e8ede7;color:#15242b}
+#turnControls{bottom:20px;gap:7px}
+#turnControls button{font-size:13px;color:#f1f3eb;background:#09151acc;border-radius:5px;border:1px solid #ecf1f02b;padding:7px 13px}
+#turnControls button:hover,#turnControls button[aria-pressed=true]{color:var(--brass);border-color:#f8bf735c}
+#configure{display:flex;flex-direction:column;min-width:0;min-height:0;border:0;margin:0;padding:0}
+#parts{flex:auto;min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 clamp(16px,2.1vw,32px);scrollbar-width:thin}
+#parts section{padding:clamp(11px,2.2vh,20px) 0}
+#parts section+section{border-top:1px solid var(--line)}
+#parts h3{margin:0 0 11px;font-size:15px;font-weight:640;display:flex;justify-content:space-between;align-items:center;gap:4px}
+#parts output{font-size:13px;font-weight:480;color:#aabfbe}
+#parts [role=group]{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
+#parts [data-part=paint],#parts [data-part=wheel]{grid-template-columns:repeat(4,minmax(0,1fr))}
+#parts button{position:relative;padding:11px 6px;min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px;background:#1b292e;border:1px solid #c4d6da20;border-radius:7px;line-height:1.18;font-size:14px;color:#e3e7e4;font-weight:540;transition:background .12s}
+#parts [data-part=kind] button{flex-direction:column;gap:7px}
+#parts button:hover{border-color:#dbe4e284;background:#22343a}
+#parts button[aria-pressed=true]{border-color:#ffc273;background:#ffc27310;color:#ffd69e;box-shadow:inset 0 0 0 .4px #ffc273}
+#parts [data-part=paint] button,#parts [data-part=wheel] button{min-height:51px;overflow:hidden;padding:7px}
+#parts [data-part=paint] svg{width:100%;height:34px;border-radius:3px;display:block}
+#parts [data-part=kind] svg{width:79%;height:19px}
+#parts i{display:block;flex-shrink:0;width:17px;height:17px;border-radius:50%;box-shadow:0 0 0 1px #eff4f845 inset}
+#parts [data-part=wheel] i{width:27px;height:27px;background:var(--rubber);box-shadow:0 0 0 1px #fff3 inset, 3px -4px 5px #090e1136 inset,-2px 2px 4px #fff4 inset,0 2px 4px #060e12a6;position:relative}
+#parts [data-part=wheel] i:after{content:"";position:absolute;inset:8px;background:#18232c;border-radius:50%;border:2px solid #9fa4a1}
+#rideFeel{font-size:14px;color:#b9ccce;margin:10px 0 0;line-height:1.38;min-height:2.76em}
+#gearActions{display:flex;gap:12px;align-items:center;padding:15px clamp(16px,2.1vw,32px);border-top:1px solid var(--line);flex:none}
+#gearDefault{font-size:14px;color:#bacbce;padding:9px 0}
+#gearSave{font-weight:680;min-width:149px;flex:1;max-width:232px;background:#ffc273;color:#182328;border-radius:6px;min-height:45px;padding:9px 18px;margin-left:auto}
+#gearDefault:hover{color:white}#gearSave:hover{background:#ffd293}
+#gearFootnote{color:#f3be7e;background:#32291f;font-size:13px;margin:0;padding:9px 18px;line-height:1.38}
+@media(min-width:761px) and (max-height:760px){#gearTitle{padding-block:9px}#parts section{padding-block:12px}#parts button{min-height:40px;padding-block:8px}#parts h3{margin-bottom:8px}#rideFeel{margin-top:7px}#gearActions{padding-block:11px}}
+@media(max-width:950px){#bay{grid-template-columns:.94fr 1fr}#parts [data-part=outfit] button{flex-direction:column;gap:5px}#parts button{font-size:13px}}
+@media(max-width:760px){#gear{height:96dvh;border-radius:10px}#gearTitle{padding:8px 14px}#bay{grid-template-columns:1fr;grid-template-rows:minmax(168px,39%) 1fr}#gearView{top:6px}#gearView button{font-size:12px;padding:5px 14px}#turnControls{bottom:7px}#turnControls button{font-size:12px;padding:4px 8px}#parts section{padding-block:10px}#parts h3{margin-bottom:7px}#parts button{font-size:13px;min-height:39px;padding:7px 3px}#gearActions{padding-block:8px}#gearSave{min-height:38px}#configure{min-height:0}#rideFeel{min-height:0;font-size:13px}#parts [data-part=outfit] button{flex-direction:row}#parts i{width:13px;height:13px}}
+@media(max-width:590px){#mark{display:none}#lookTools{justify-content:space-between;width:100%}#lookTools button{gap:5px;padding-inline:7px}#gearTitle{letter-spacing:.12em}}
+@media(max-width:400px){#lookTools button{font-size:11px;padding-inline:6px}#openGear kbd{display:none}#parts [role=group]{gap:5px}#parts [data-part=outfit] button{font-size:12px}#parts button{gap:5px}}
+@media(max-width:354px){#menu{padding-inline:15px;grid-template-columns:100%}#menu main{width:100%;min-width:0}#filmSelect kbd,#quality kbd,#parts [data-part=outfit] i{display:none}}
+@media(max-height:500px) and (min-width:600px){
+ #bay{grid-template-columns:1fr 1fr;grid-template-rows:1fr}#parts{padding-inline:12px}
+ #parts section{padding-block:7px}#parts h3{margin-bottom:5px;font-size:13px}
+ #parts button{min-height:32px;font-size:12px;padding:4px}#parts [data-part=outfit] button{flex-direction:row}
+ #parts [data-part=kind] button{gap:4px}#parts [data-part=paint] button,#parts [data-part=wheel] button{padding-block:4px;min-height:33px}
+ #parts [data-part=paint] svg{height:25px}#parts [data-part=wheel] i{transform:scale(.84)}
+ #rideFeel{font-size:12px;min-height:0;margin-top:5px}#gearActions{padding-block:7px}#gearSave{min-height:34px;padding-block:6px}
+ #gearTitle{padding-block:6px}
+}
+@media(max-width:760px) and (min-height:780px){#parts section{padding-block:7px}#parts h3{margin-bottom:5px}#parts [data-part=wheel] button,#parts [data-part=paint] button{min-height:42px;padding:4px}}
+@media(max-height:440px) and (max-width:599px){#bay{overflow:auto;display:block}#studio{height:235px}#parts{overflow:visible}#gearTitle{padding-block:5px}}
 </style></head>
 <body><div id="game"></div>
 <div id="menu">
 <header id="top"><div id="mark">
 <svg width="51" height="32" viewBox="0 0 51 32" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 23 14 10 19 15 26 3 37 19 42 13 49 23M10 26 29 20 24 28 36 26"/><circle cx="36" cy="7" r="3" fill="currentColor" stroke="none"/></svg>
-<span>Даунхилл на лонгборде</span></div>
-<button id="quality" title="Поменять качество графики"><kbd>Q</kbd><span>Авто · 60 FPS</span></button></header>
-<main><h1>Серпантин</h1><p id="label">Альпийский перевал · 4,2 км · 31 поворот · Перепад 529 м</p>
-<button id="reroute" aria-controls="routes" aria-expanded="false" hidden>Сменить трассу</button>
-<div id="routes" role="group" aria-label="Трасса">
- <button data-place="dolomites" aria-pressed="true">Доломиты</button>
- <button data-place="madeira" aria-pressed="false">Мадейра</button>
- <button data-place="costa" aria-pressed="false">Побережье</button>
-</div>
+<span>Серпантин · Даунхилл на лонгборде</span></div>
+<div id="lookTools">
+<button id="openGear" aria-haspopup="dialog" aria-controls="gear" title="Экипировка · E"><kbd>E</kbd><span>Экипировка</span></button>
+<button id="filmSelect" title="Сменить освещение и цвет · G. Сравнить с нейтральным светом · L"><kbd>G</kbd><span>Кино</span></button>
+<button id="quality" title="Поменять качество графики"><kbd>Q</kbd><span>Авто · 60 FPS</span></button></div></header>
+<main><h1>Доломиты</h1><p id="label">Италия · 4,2 км · 31 поворот · Перепад 529 м</p>
 <div id="modebar" role="group" aria-label="Управление доской">
  <button id="assist" data-mode="0" aria-pressed="false">Баланс</button><button id="sport" data-mode="1" aria-pressed="false">Спорт</button><button id="race" data-mode="3" aria-pressed="true">Гонка</button><button id="direct" data-mode="2" aria-pressed="false">Вручную</button>
 </div>
@@ -165,8 +233,33 @@ kbd{display:inline-block;min-width:26px;line-height:24px;padding:0 6px;border-ra
 <div id="trials" hidden><button id="sprint"><kbd>Y</kbd><span>Связка на 115 км/ч</span></button><button id="practice"><kbd>T</kbd><span>Поворот на 80 км/ч</span></button><button id="leaveTrial" hidden><kbd>R</kbd>К началу трассы</button></div>
 </main>
 <footer id="footer"><div><button id="how"><kbd>I</kbd> Управление</button><span id="introKeys">↑ или W старт и разгон　 ← → поворот　 ↓ тормоз　 Зажмите пробел для слайда</span></div>
-<div><a href="./credits.txt" target="_blank" rel="noopener">Материалы и звук</a><span>Версия <b id="release">0.5.1</b></span></div></footer>
+<div><a href="./credits.txt" target="_blank" rel="noopener">Материалы и звук</a><span>Версия <b id="release">0.5.2</b></span></div></footer>
 </div>
+<dialog id="gear" aria-labelledby="gearHeading">
+<header id="gearTitle">
+ <svg width="35" height="22" viewBox="0 0 51 32" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 23 14 10 19 15 26 3 37 19 42 13 49 23M10 26 29 20 24 28 36 26"/><circle cx="36" cy="7" r="3" fill="currentColor" stroke="none"/></svg>
+ <h2 id="gearHeading">Экипировка</h2>
+ <button id="gearClose" aria-label="Закрыть без сохранения" title="Закрыть без сохранения"><kbd>Esc</kbd><svg width="21" height="21" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m4 4 12 12M4 16 16 4"/></svg></button>
+</header>
+<div id="bay">
+ <div id="studio">
+   <div id="turntable" tabindex="0" role="group" aria-label="Обзор модели. Поверните мышью или стрелками."></div>
+   <div id="gearView" role="group" aria-label="Что показать"><button id="outfitView" aria-pressed="true">Райдер</button><button id="shapeView" aria-pressed="false">Лонгборд</button></div>
+   <div id="turnControls" role="group" aria-label="Ракурс"></div>
+   <div id="gearLoad" role="status">Подготовка экипировки…</div>
+ </div>
+ <div id="configure">
+  <div id="parts">
+    <section><h3 id="kitTitle">Образ</h3><div role="group" aria-labelledby="kitTitle" data-part="outfit"></div></section>
+    <section><h3 id="shapeTitle">Тип доски <output id="gearSize"></output></h3><div role="group" aria-labelledby="shapeTitle" data-part="kind"></div><p id="rideFeel"></p></section>
+    <section><h3 id="inkTitle">Рисунок деки <output id="deckLabel"></output></h3><div role="group" aria-labelledby="inkTitle" data-part="paint"></div></section>
+    <section><h3 id="urethaneTitle">Колёса <output id="wheelLabel"></output></h3><div role="group" aria-labelledby="urethaneTitle" data-part="wheel"></div></section>
+  </div>
+  <p id="gearFootnote" hidden></p>
+  <div id="gearActions"><button id="gearDefault">Сбросить</button><button id="gearSave">Применить</button></div>
+ </div>
+</div>
+</dialog>
 <dialog id="help"><button id="close" aria-label="Закрыть">×</button><h2>Управление</h2>
 <div class="keys">
 <span><kbd>←</kbd><kbd>→</kbd></span><div>Перенести вес · A и D</div>
@@ -176,8 +269,10 @@ kbd{display:inline-block;min-width:26px;line-height:24px;padding:0 6px;border-ra
 <span><kbd>F</kbd><kbd>← →</kbd></span><div>Поворот с опорой на перчатку</div>
 <span><kbd>Пробел</kbd></span><div>Нажмите для короткого слайда. Держите для глубокого, с F — на перчатке.</div>
 <span><kbd>C</kbd><kbd>1–4</kbd></span><div>Сменить ракурс. 1 — погоня, 2 — панорама, 3 — у колёс, 4 — из шлема.</div>
-<span><kbd>L</kbd></span><div>Сменить освещение</div>
-<span><kbd>P</kbd><kbd>R</kbd></span><div>Пауза и выбор трассы или рестарт</div>
+<span><kbd>E</kbd></span><div>Экипировка · образ, тип доски, рисунок и колёса</div>
+<span><kbd>G</kbd></span><div>Свет и цвет · Кино, Янтарь, Север</div>
+<span><kbd>L</kbd></span><div>Сравнить с нейтральным светом</div>
+<span><kbd>P</kbd><kbd>R</kbd></span><div>Пауза или рестарт с вершины</div>
 <span><kbd>H</kbd><kbd>M</kbd></span><div>Скрыть показатели или звук</div>
 <span><kbd>B</kbd><kbd>Q</kbd></span><div>Режим езды или графика</div>
 <span><kbd>V</kbd></span><div>Посмотреть заезд с подсветкой клавиш. Нажмите ← или →, чтобы взять управление.</div>
@@ -197,5 +292,5 @@ kbd{display:inline-block;min-width:26px;line-height:24px;padding:0 6px;border-ra
 <div id="course"><div id="line"></div></div><span id="meters">0 м</span></div>
 <div id="compass"><div id="bend" hidden><span></span><svg viewBox="0 0 40 44" fill="none" aria-hidden="true"><path d="M7 39V27Q7 13 21 13H33M24 4L33 13L24 22" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span id="target" hidden></span><span id="view"></span></div>
 </div>
-<script defer src="./game.js?v=0.5.1-f967522f"></script>
+<script defer src="./game.js?v=0.5.2-58a50392"></script>
 </body></html>
