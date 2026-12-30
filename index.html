@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111a1a"><meta name="robots" content="noindex,nofollow">
+<title>Серпантин · Доломиты</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#fffcf2;--muted:#d4d7d2;--amber:#ffc273;--edge:clamp(22px,6.3vw,152px)}
+html,body,#game{width:100%;height:100%;margin:0;overflow:hidden}
+body{background:#142024;color:var(--ink);font:16px/1.4 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}canvas{width:100%;height:100%;display:block}
+#game{position:fixed;inset:0;background:#172021 var(--cover,none) 62% 50% / cover no-repeat}
+body.riding #game{background:#101618}
+button,a{color:inherit;font:inherit;cursor:pointer}
+button{border:none;background:none;padding:0}
+button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:5px}
+button:disabled{opacity:.55;cursor:progress}
+#menu{position:fixed;inset:0;display:grid;grid-template-rows:auto 1fr auto;align-items:center;padding:clamp(20px,5vh,68px) var(--edge) clamp(17px,4.7vh,54px);overflow:auto;
+ background:linear-gradient(90deg,rgba(6,14,18,.95),rgba(8,16,19,.78) 24%,rgba(9,17,20,.32) 48%,transparent 68%),linear-gradient(0deg,#070e148c,transparent 24%,transparent 84%,#050e1440)}
+#top,#footer,#mark,#footer>div,#quality,#actions,#watch,#launch{display:flex;align-items:center}
+#top,#footer{justify-content:space-between;gap:12px}
+#mark{gap:15px;text-transform:uppercase;letter-spacing:.21em;font-size:12px;font-weight:650}
+#mark svg{flex:none;color:var(--amber)}
+#quality{font-size:13px;font-weight:570;gap:9px;text-shadow:0 1px 5px #000b;padding:7px 12px;border-radius:4px;background:#0d191d8c;border:1px solid #fff3}
+#quality:hover{background:#13262b}
+main{width:min(87vw,680px);padding:24px 0}
+h1{font-family:"Arial",sans-serif;font-size:clamp(52px,min(7.4vw,12vh),127px);font-weight:1000;font-style:italic;letter-spacing:-.068em;text-transform:uppercase;line-height:1;margin:0 0 11px -.046em;text-wrap:balance}
+#label{font-size:clamp(16px,1.34vw,22px);font-weight:460;color:#ecebe5;margin:0 0 clamp(19px,3.8vh,44px)}
+#routes{display:flex;gap:8px;margin:0 0 clamp(17px,2.9vh,32px);width:max-content}
+#routes button{display:flex;align-items:center;gap:10px;padding:4px 14px 4px 4px;background:#0b141a88;box-shadow:inset 0 0 0 1px #ffffff42;line-height:1;font-size:15px;font-weight:625;border-radius:6px;min-height:40px}
+#routes button::before{content:"";width:47px;height:36px;border-radius:3px;background:var(--scene) 32% 24%/175% auto no-repeat}
+#routes button[data-place=costa]::before{background-position:92% 30%}
+#routes button[data-place=madeira]::before{background-position:75% 28%}
+#routes button[aria-pressed=true]{color:var(--amber);background:#101a1eef;box-shadow:inset 0 0 0 1.5px currentColor;cursor:default}
+#routes button:hover:not([aria-pressed=true]){background:#121f27;box-shadow:inset 0 0 0 1px #fffcf2aa}
+#reroute{font-size:14px;color:var(--amber);padding:4px 0;margin:0 0 15px}
+#reroute:hover{color:#fff}
+#reroute[aria-expanded=true]{color:#eee}
+#modebar{display:flex;gap:clamp(14px,2.1vw,27px);border-bottom:1px solid #e6eee54b;width:fit-content}
+#modebar button{font-weight:600;line-height:1.55;padding:0 0 8px;position:relative;color:#d4d7d2}
+#modebar button[aria-pressed=true],#modebar button:hover,#how:hover,#watch:hover,#footer a:hover{color:var(--amber)}
+#modebar button[aria-pressed=true]:after{content:"";position:absolute;inset:auto 0 -1px;height:2px;background:currentColor}
+#hint{width:min(385px,100%);margin:12px 0 0;color:var(--muted);font-size:15px;min-height:2.8em}
+#record,#goal{font-size:14px;color:var(--amber);margin:9px 0 0;font-weight:600}
+#goal{color:#f7ecd9}
+#stage{width:min(475px,100%);margin-top:14px;display:grid;grid-template-columns:repeat(var(--gates,6),minmax(0,1fr));gap:4px}
+#stage span{display:grid;gap:4px;padding-top:5px;font-size:12px;line-height:1.2;color:#eeeee9;border-top:2px solid currentColor}
+#stage span[data-ahead=true],#gap[data-ahead=true]{color:#8ce5c1}
+#stage span[data-ahead=false],#gap[data-ahead=false]{color:#ffb57d}
+#stage span small{opacity:.83;font-size:11px}
+#actions{gap:26px;flex-wrap:wrap;margin-top:clamp(22px,4.3vh,59px)}
+#launch{gap:1.9em;justify-content:space-between;border-radius:6px;padding:17px 26px;background:var(--amber);color:#182227;font-weight:720;box-shadow:0 4px 20px #1114}
+#launch:hover{background:#ffda99}
+#launch:after{content:"→";font-size:24px;line-height:1;font-weight:400}
+#launch:disabled{opacity:.92}
+#launch[data-stream]{font-variant-numeric:tabular-nums;background:linear-gradient(to right,#ffca7b var(--download),#f7dea7 var(--download));min-width:min(228px,100%)}
+#launch:disabled:after{content:"";width:17px;height:17px;border-radius:50%;border:2px solid #9992;border-top-color:#142127;animation:rotate 1s linear infinite}
+#watch{gap:10px;font-weight:590;font-size:15px;text-shadow:0 1px 5px #0007;padding:8px 0}
+#trials{margin-top:clamp(12px,2.1vh,22px);display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:14px;font-weight:600}
+#trials button{display:flex;gap:9px;align-items:center}
+#trials button:hover{color:var(--amber)}
+#comparison{font-variant-numeric:tabular-nums;color:#ffda99;margin:7px 0 0;font-size:14px;white-space:pre-line}
+@keyframes rotate{to{transform:rotate(360deg)}}
+#footer{font-size:13px;color:#e5e6decb}
+#footer>div{gap:15px}
+#footer>div:last-child{text-shadow:0 1px 4px #000a}
+#footer a{text-underline-offset:3px}
+#how{font-size:15px;color:var(--ink);font-weight:600;display:inline-flex;align-items:center;gap:10px}
+#introKeys{color:var(--muted)}
+kbd{display:inline-block;min-width:26px;line-height:24px;padding:0 6px;border-radius:4px;border:1px solid #ffffff59;background:#ffffff12;color:white;font:600 13px/24px "Segoe UI",sans-serif;text-align:center;white-space:nowrap}
+#help{width:min(470px,94vw);padding:25px 31px;background:#131f22fa;color:var(--ink);border:1px solid #fff4;border-radius:12px;max-height:91vh}
+#help::backdrop{background:#071013ad}
+#close{float:right;font-size:24px}
+#help h2{margin:0 0 20px;font-size:24px}
+.keys{display:grid;grid-template-columns:104px auto;gap:8px 10px;align-items:center;font-size:14px;color:var(--muted)}
+.keys span{display:flex;gap:5px}
+#help p{font-size:14px;color:var(--amber);margin:20px 0 0}
+#touch{display:none}
+#notice,#split{position:fixed;left:50%;top:6%;translate:-50% 0;border-radius:7px;padding:9px 16px;font-size:14px;background:#101917e8;color:var(--ink);width:max-content;max-width:92vw}
+#notice{z-index:2}
+#hud{position:fixed;inset:0;pointer-events:none;font-size:14px;font-weight:520;text-shadow:0 1px 4px #000a;line-height:1.2;background:linear-gradient(0deg,#070e1452,transparent 24%)}
+#dash{position:absolute;left:3.75vw;bottom:5vh;display:grid;gap:7px}
+#speed{font:italic 780 clamp(42px,4.4vw,74px)/.93 Arial,sans-serif;letter-spacing:-.06em}
+.unit{font-size:13px;color:var(--amber);margin-left:7px;text-transform:uppercase;font-weight:700}
+#course{height:3px;background:#ffffff59;width:clamp(145px,12vw,198px)}
+#line{background:var(--amber);width:100%;height:100%;transform-origin:0 50%}
+#meters,#view{font-size:13px}
+#demo,#timer{position:absolute;top:5vh;background:#10191d9e;padding:7px 12px;border-radius:5px;line-height:1.2}
+#demo{left:3.75vw;padding:9px 11px;background:#0b141bd9}
+#demo>span{display:flex;align-items:center;gap:11px;font-size:12px}
+#demo b{font-size:11px;font-weight:720;letter-spacing:.07em;color:var(--amber);text-transform:uppercase}
+#demoKeys{display:flex;gap:4px;margin-top:8px}
+#demoKeys kbd{font-weight:680;min-width:24px;padding:0 6px;border-color:#ffe9ce33;color:#dce1dfb8;background:transparent;line-height:21px}
+#demoKeys kbd.on{background:var(--amber);border-color:var(--amber);color:#142025;text-shadow:none}
+#demoKeys kbd[data-cue=check].on,#demoKeys kbd[data-cue=hand].on{background:#a6f2e5;border-color:#a6f2e5}
+@media(max-width:600px){#demo{padding:7px}#demo>span{font-size:10px}#demoKeys{gap:3px;margin-top:6px}#demoKeys kbd{min-width:17px;font-size:10px;padding:0 4px;line-height:17px}}
+#timer{right:3.75vw;display:flex;align-items:center;gap:12px;font-size:17px;font-weight:650}
+#rank{font-size:12px;color:var(--amber);font-weight:600}
+#gap{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+#load{width:clamp(145px,12vw,198px);display:flex;align-items:center;gap:11px;font-size:11px;letter-spacing:.075em;text-transform:uppercase;font-weight:700;color:#f5f1de}
+#load .ticks{flex:1;background:#ffffff40;height:6px;mask-image:repeating-linear-gradient(105deg,black 0 8px,transparent 8px 10px)}
+#grip{height:100%;background:currentColor;transform:scaleX(0);transform-origin:0 50%}
+#load[data-level=high]{color:#ffc977}
+#load[data-level=slip]{color:#ff8c63}
+#load[data-level=drift]{color:#a6f2e5}
+#guide[data-slide=true]{color:#b4fae8;background:#0d2525ef;font-variant-numeric:tabular-nums}
+#guide[data-warning=true]{background:#8c2f17ef;color:#fff4df}
+#view,#target{display:block;font-weight:600}
+#target{width:fit-content;margin-left:auto;margin-bottom:8px;padding:5px 10px;border-radius:4px;background:#111b20ac;color:#ffdfad;white-space:nowrap}
+#target[data-warning=true]{background:#a03e1dfa;color:#fff0d6}
+#timer{font-variant-numeric:tabular-nums}
+#guide{width:fit-content;padding:6px 11px;margin-bottom:4px;border-radius:5px;background:#10191ddd;color:#ffda9d}
+#compass{position:absolute;bottom:5vh;right:3.75vw;text-align:right}
+#bend{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-bottom:9px;font-weight:630;filter:drop-shadow(0 1px 3px #0007)}
+#bend svg{width:40px;height:42px}
+#bend.left svg{transform:scaleX(-1)}
+#bend.tight{color:var(--amber)}
+#split{font-weight:600;color:var(--amber)}
+@media(max-width:930px){#introKeys{display:none}#menu{background:linear-gradient(90deg,#081217ed,#0710158c 46%,#07101522 82%),linear-gradient(0deg,#070e148c,transparent 22%)}}
+@media(max-height:700px){#menu{padding-block:15px}main{padding:10px 0}#label{margin-bottom:20px}#actions{margin-top:19px}#launch{padding:13px 20px}#hint{margin-top:8px}}
+@media(max-height:520px){#top svg{height:24px}#menu{padding-block:10px}h1{font-size:44px;margin-bottom:4px}#label{font-size:15px;margin-bottom:14px}#actions{margin-top:12px}#hint{font-size:14px}#footer{font-size:12px}#launch{padding:10px 19px}#modebar button{font-size:14px;padding-bottom:5px}#guide{font-size:12px}#game{background-position:66% 52%}}
+@media(max-width:640px),(pointer:coarse){#touch{display:block;color:#ffdfaa;font-size:13px;margin-top:14px}#mark{font-size:10px;gap:8px;letter-spacing:.10em}#mark svg{width:30px}#quality{padding:5px 8px;font-size:12px;gap:4px}#quality kbd,#footer>div:last-child span,#introKeys{display:none}#game{background-position:65% 52%}#menu{background:linear-gradient(90deg,#0e181ce0,#0e181c70)}h1{font-size:clamp(32px,12vw,63px)}#modebar{gap:20px}#modebar button{font-size:15px}#actions{gap:12px 19px}#demo,#rank,#timer{font-size:12px}#timer{gap:5px}#footer>div{gap:6px}#help{padding:18px}}
+@media(max-width:480px){#modebar{gap:14px}#modebar button{font-size:14px}#footer>div:last-child span,#gap,#view{display:none}#dash{bottom:4vh}#help .keys{font-size:13px}#notice,#split{top:12%;font-size:12px}#stage span{font-size:10px}#stage span small{font-size:9px}#guide{font-size:12px}#target{font-size:12px}#load{width:134px}#timer{max-width:92vw}}
+@media(max-width:350px){#modebar{gap:11px}#modebar button{font-size:12px}#mark span{font-size:9px}#footer a{font-size:11px}}
+@media(max-height:600px),(max-width:620px){
+ #routes{gap:5px;margin-bottom:15px}
+ #routes button::before{display:none}
+ #routes button{padding:9px 11px;font-size:14px;min-height:0}
+ #reroute{margin-bottom:6px}#stage{margin-top:9px}
+}
+@media(max-width:390px){#routes button{font-size:13px;padding:9px 8px}#stage span{font-size:9px}}
+@media(max-height:530px){#menu{grid-template-rows:auto auto auto}#footer{margin-top:6px}#actions,#trials{margin-top:7px}#hint{min-height:0;width:min(670px,100%)}#routes{margin-bottom:9px}}
+@media(prefers-reduced-motion:reduce){#launch:disabled:after{animation:none}}
+</style></head>
+<body><div id="game"></div>
+<div id="menu">
+<header id="top"><div id="mark">
+<svg width="51" height="32" viewBox="0 0 51 32" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 23 14 10 19 15 26 3 37 19 42 13 49 23M10 26 29 20 24 28 36 26"/><circle cx="36" cy="7" r="3" fill="currentColor" stroke="none"/></svg>
+<span>Даунхилл на лонгборде</span></div>
+<button id="quality" title="Поменять качество графики"><kbd>Q</kbd><span>Авто · 60 FPS</span></button></header>
+<main><h1>Серпантин</h1><p id="label">Альпийский перевал · 4,2 км · 31 поворот · Перепад 483 м</p>
+<button id="reroute" aria-controls="routes" aria-expanded="false" hidden>Сменить трассу</button>
+<div id="routes" role="group" aria-label="Трасса">
+ <button data-place="dolomites" aria-pressed="true">Доломиты</button>
+ <button data-place="madeira" aria-pressed="false">Мадейра</button>
+ <button data-place="costa" aria-pressed="false">Побережье</button>
+</div>
+<div id="modebar" role="group" aria-label="Управление доской">
+ <button id="assist" data-mode="0" aria-pressed="false">Баланс</button><button id="sport" data-mode="1" aria-pressed="false">Спорт</button><button id="race" data-mode="3" aria-pressed="true">Гонка</button><button id="direct" data-mode="2" aria-pressed="false">Вручную</button>
+</div>
+<p id="hint"></p><p id="goal" hidden></p><p id="record" hidden></p>
+<p id="comparison" hidden></p>
+<div id="stage" aria-label="Время по секторам" hidden></div>
+<div id="touch">Для заезда нужна клавиатура и компьютер с WebGL 2.</div>
+<div id="actions"><button id="launch" aria-live="polite">Выйти на старт</button>
+<button id="watch" title="Посмотреть заезд · V"><svg width="29" height="29" viewBox="0 0 30 30" fill="none" aria-hidden="true"><circle cx="15" cy="15" r="13.8" stroke="currentColor" stroke-width="1.3"/><path d="M12 9.5V20.5L21 15Z" fill="currentColor"/></svg><span>Посмотреть заезд</span></button></div>
+<div id="trials" hidden><button id="sprint"><kbd>Y</kbd><span>Связка на 115 км/ч</span></button><button id="practice"><kbd>T</kbd><span>Поворот на 80 км/ч</span></button><button id="leaveTrial" hidden><kbd>R</kbd>К началу трассы</button></div>
+</main>
+<footer id="footer"><div><button id="how"><kbd>I</kbd> Управление</button><span id="introKeys">↑ или W старт и разгон　 ← → поворот　 ↓ тормоз　 Зажмите пробел для слайда</span></div>
+<div><a href="./credits.txt" target="_blank" rel="noopener">Материалы и звук</a><span>Версия <b id="release">0.5.0</b></span></div></footer>
+</div>
+<dialog id="help"><button id="close" aria-label="Закрыть">×</button><h2>Управление</h2>
+<div class="keys">
+<span><kbd>←</kbd><kbd>→</kbd></span><div>Перенести вес · A и D</div>
+<span><kbd>↑</kbd><kbd>W</kbd></span><div>Оттолкнуться ногой, удерживать для разгона</div>
+<span><kbd>↓</kbd><kbd>S</kbd></span><div>Тормозить ногой</div>
+<span><kbd>Shift</kbd></span><div>Раскрыть руки для торможения</div>
+<span><kbd>F</kbd><kbd>← →</kbd></span><div>Поворот с опорой на перчатку</div>
+<span><kbd>Пробел</kbd></span><div>Нажмите для короткого слайда. Держите для глубокого, с F — на перчатке.</div>
+<span><kbd>C</kbd><kbd>1–4</kbd></span><div>Сменить ракурс. 1 — погоня, 2 — панорама, 3 — у колёс, 4 — из шлема.</div>
+<span><kbd>L</kbd></span><div>Сменить освещение</div>
+<span><kbd>P</kbd><kbd>R</kbd></span><div>Пауза и выбор трассы или рестарт</div>
+<span><kbd>H</kbd><kbd>M</kbd></span><div>Скрыть показатели или звук</div>
+<span><kbd>B</kbd><kbd>Q</kbd></span><div>Режим езды или графика</div>
+<span><kbd>V</kbd></span><div>Посмотреть заезд с подсветкой клавиш. Нажмите ← или →, чтобы взять управление.</div>
+<span><kbd>J</kbd></span><div>Размытие в движении</div>
+<span class="alpine"><kbd>Y</kbd></span><div class="alpine">Три дуги на 115 км/ч. Зажмите D, затем W. Удерживайте W и меняйте направление по подсказкам.</div>
+<span class="alpine"><kbd>T</kbd><kbd>Shift T</kbd></span><div class="alpine">Тренировка правой или левой дуги. Перед W зажмите направление, по желанию добавьте F или пробел. R вернёт на старт трассы.</div>
+<span><kbd>↑</kbd><kbd>W</kbd></span><div>После падения вернуться до места ошибки</div>
+</div><p>В «Гонке» следите за нагрузкой на колёса. Красный цвет предупреждает о сносе. Чтобы время пошло в зачёт, пройдите трассу с вершины без касаний края и смены режима.</p></dialog>
+<div id="notice" role="status" hidden></div>
+<div id="hud" hidden>
+<div id="demo" hidden><span><b>Повтор</b> ← → взять управление</span>
+<div id="demoKeys"><kbd data-cue="left">A</kbd><kbd data-cue="tuck">W</kbd><kbd data-cue="right">D</kbd><kbd data-cue="brake">S</kbd><kbd data-cue="hand">F</kbd><kbd data-cue="check">Пробел</kbd><kbd data-cue="air">Shift</kbd></div></div>
+<div id="timer"><span id="rank"></span><span id="gap" hidden></span><span id="time">0:00,0</span></div>
+<div id="split" hidden></div>
+<div id="dash"><div id="guide" hidden></div><div><span id="speed">0</span><span class="unit">км/ч</span></div>
+<div id="load" hidden>Зацеп<div class="ticks"><div id="grip"></div></div></div>
+<div id="course"><div id="line"></div></div><span id="meters">0 м</span></div>
+<div id="compass"><div id="bend" hidden><span></span><svg viewBox="0 0 40 44" fill="none" aria-hidden="true"><path d="M7 39V27Q7 13 21 13H33M24 4L33 13L24 22" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span id="target" hidden></span><span id="view"></span></div>
+</div>
+<script defer src="./game.js?v=0.5.0-ec35b9f"></script>
+</body></html>
